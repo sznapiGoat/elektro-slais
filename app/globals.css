@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss01' 1, 'cv05' 1;
+  }
+
+  ::selection {
+    @apply bg-signal text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2e4f6e;
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  /* Micro label used across the site: the register of a wiring diagram legend. */
+  .rail-label {
+    @apply font-mono text-[11px] uppercase tracking-rail text-ink-muted;
+  }
+
+  /* Hairline grid that reads as plaster + conduit runs behind the hero. */
+  .conduit-grid {
+    background-image: linear-gradient(
+        to right,
+        rgba(16, 20, 26, 0.055) 1px,
+        transparent 1px
+      ),
+      linear-gradient(to bottom, rgba(16, 20, 26, 0.045) 1px, transparent 1px);
+    background-size: 96px 96px;
+  }
+
+  /* The PE conductor: the only place green-yellow appears. */
+  .pe-rule {
+    background: repeating-linear-gradient(
+      -60deg,
+      #b9c400 0 6px,
+      #10141a 6px 12px
+    );
+  }
+
+  .din-ticks {
+    background-image: linear-gradient(
+      to right,
+      rgba(16, 20, 26, 0.28) 1px,
+      transparent 1px
+    );
+    background-size: 12px 100%;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .edge-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+}

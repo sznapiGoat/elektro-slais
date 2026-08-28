@@ -1,0 +1,232 @@
+'use client';
+
+import * as React from 'react';
+import Image from 'next/image';
+import * as Dialog from '@radix-ui/react-dialog';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Maximize2, Plus, X } from 'lucide-react';
+import { Reveal } from '@/components/ui/reveal';
+import { SectionHead } from '@/components/section';
+import { photos } from '@/lib/site';
+
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const featureIndex = Math.max(
+  0,
+  photos.findIndex((p) => p.src.includes('pilir-pripojka')),
+);
+
+export function Gallery() {
+  const [index, setIndex] = React.useState<number | null>(null);
+  const reduce = useReducedMotion();
+  const open = index !== null;
+
+  const go = React.useCallback(
+    (dir: 1 | -1) =>
+      setIndex((i) =>
+        i === null ? i : (i + dir + photos.length) % photos.length,
+      ),
+    [],
+  );
+
+  React.useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') go(1);
+      if (e.key === 'ArrowLeft') go(-1);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open, go]);
+
+  const current = index === null ? null : photos[index];
+  const feature = photos[featureIndex];
+  const restIndexes = photos
+    .map((_, i) => i)
+    .filter((i) => i !== featureIndex);
+
+  return (
+    <section
+      id="galerie"
+      className="scroll-mt-20 border-t border-line bg-paper-deep/50 py-20 lg:py-28"
+    >
+      <div className="shell">
+        <SectionHead
+          label="Fotogalerie"
+          align="between"
+          title={
+            <>
+              Hotové <span className="text-steel">zakázky</span>
+            </>
+          }
+          lead="Rozvaděče, elektroměrové pilíře, přípojky i revize. Kliknutím se fotka otevře na celou obrazovku."
+        />
+      </div>
+
+      {/* Úvodní záběr přes celou šířku, zbytek pak jako hustá mozaika. */}
+      <Reveal className="mt-14">
+        <button
+          type="button"
+          onClick={() => setIndex(featureIndex)}
+          aria-label={`Zvětšit fotku: ${feature.caption}`}
+          className="group relative block h-[54svh] w-full overflow-hidden bg-ink lg:h-[72svh]"
+        >
+          <Image
+            src={feature.src}
+            alt={feature.alt}
+            fill
+            sizes="100vw"
+            className="object-cover object-center brightness-95 transition-[filter] duration-700 group-hover:brightness-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0">
+            <div className="shell flex items-end justify-between gap-6 pb-8">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-rail text-paper/60">
+                  Přípojka ČEZ
+                </p>
+                <p className="mt-3 max-w-[20ch] font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-tightest text-paper">
+                  {feature.caption}
+                </p>
+              </div>
+              <span className="mb-2 hidden h-12 w-12 shrink-0 items-center justify-center border border-white/40 text-paper transition-colors duration-300 group-hover:border-signal group-hover:bg-signal sm:flex">
+                <Maximize2 className="h-4 w-4" strokeWidth={1.75} />
+              </span>
+            </div>
+          </div>
+        </button>
+      </Reveal>
+
+      <div className="mx-auto mt-4 w-full max-w-[104rem] px-4 sm:px-6">
+        <div className="columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
+          {restIndexes.map((idx, n) => {
+            const p = photos[idx];
+            return (
+              <Reveal
+                key={p.src}
+                delay={(n % 3) * 0.05}
+                className="break-inside-avoid"
+              >
+                <button
+                  type="button"
+                  onClick={() => setIndex(idx)}
+                  className="group relative block w-full overflow-hidden bg-paper-deep text-left"
+                  aria-label={`Zvětšit fotku: ${p.caption}`}
+                >
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    width={p.w}
+                    height={p.h}
+                    sizes="(max-width: 640px) 50vw, 33vw"
+                    className="h-auto w-full brightness-[0.97] transition-[filter] duration-500 group-hover:brightness-105"
+                  />
+                  <span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-signal transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-4 p-4 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                    <span className="font-mono text-[11.5px] leading-snug text-paper">
+                      {p.caption}
+                    </span>
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/40 text-paper">
+                      <Plus className="h-4 w-4" strokeWidth={1.75} />
+                    </span>
+                  </span>
+                </button>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+
+      <Dialog.Root open={open} onOpenChange={(o) => !o && setIndex(null)}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/95 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in data-[state=closed]:fade-out" />
+          <Dialog.Content className="fixed inset-0 z-[70] flex flex-col outline-none">
+            <Dialog.Title className="sr-only">Fotogalerie</Dialog.Title>
+            <Dialog.Description className="sr-only">
+              {current?.alt ?? ''}
+            </Dialog.Description>
+
+            <div className="flex items-center justify-between px-5 py-5 sm:px-8">
+              <span className="font-mono text-[12px] tracking-tight text-paper/60">
+                {index === null ? '' : String(index + 1).padStart(2, '0')}
+                <span className="text-paper/30"> / {photos.length}</span>
+              </span>
+              <Dialog.Close
+                aria-label="Zavřít"
+                className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-paper transition-colors hover:bg-white/10"
+              >
+                <X className="h-5 w-5" strokeWidth={1.75} />
+              </Dialog.Close>
+            </div>
+
+            <div className="relative flex flex-1 items-center justify-center px-4 pb-4 sm:px-16">
+              <AnimatePresence mode="wait" initial={false}>
+                {current && (
+                  <motion.div
+                    key={current.src}
+                    initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 0.99 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={reduce ? { opacity: 1 } : { opacity: 0, scale: 0.99 }}
+                    transition={{ duration: 0.3, ease: EASE }}
+                    className="relative h-full w-full"
+                  >
+                    <Image
+                      src={current.src}
+                      alt={current.alt}
+                      fill
+                      sizes="90vw"
+                      className="object-contain"
+                      priority
+                    />
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Předchozí fotka"
+                className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 text-paper transition-colors hover:bg-white/10 sm:flex"
+              >
+                <ArrowLeft className="h-5 w-5" strokeWidth={1.75} />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Další fotka"
+                className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 text-paper transition-colors hover:bg-white/10 sm:flex"
+              >
+                <ArrowRight className="h-5 w-5" strokeWidth={1.75} />
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between gap-4 border-t border-white/10 px-5 py-5 sm:px-8">
+              <p className="max-w-[60ch] font-mono text-[12px] leading-relaxed text-paper/70">
+                {current?.caption}
+              </p>
+              <div className="flex gap-2 sm:hidden">
+                <button
+                  type="button"
+                  onClick={() => go(-1)}
+                  aria-label="Předchozí fotka"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-paper"
+                >
+                  <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => go(1)}
+                  aria-label="Další fotka"
+                  className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-paper"
+                >
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
+                </button>
+              </div>
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </section>
+  );
+}
