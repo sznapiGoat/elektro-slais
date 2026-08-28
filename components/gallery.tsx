@@ -7,7 +7,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Maximize2, Plus, X } from 'lucide-react';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHead } from '@/components/section';
-import { photos } from '@/lib/site';
+import { photoGroups, photos, type PhotoGroup } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -17,16 +18,29 @@ const featureIndex = Math.max(
 );
 
 export function Gallery() {
+  const [filter, setFilter] = React.useState<PhotoGroup | 'vse'>('vse');
   const [index, setIndex] = React.useState<number | null>(null);
   const reduce = useReducedMotion();
   const open = index !== null;
 
+  const feature = photos[featureIndex];
+
+  /** Lightbox listuje jen to, co je zrovna vyfiltrované. */
+  const visible = React.useMemo(
+    () => photos.filter((p) => filter === 'vse' || p.group === filter),
+    [filter],
+  );
+  const mosaic = React.useMemo(
+    () => visible.filter((p) => p.src !== feature.src),
+    [visible, feature.src],
+  );
+
   const go = React.useCallback(
     (dir: 1 | -1) =>
       setIndex((i) =>
-        i === null ? i : (i + dir + photos.length) % photos.length,
+        i === null ? i : (i + dir + visible.length) % visible.length,
       ),
-    [],
+    [visible.length],
   );
 
   React.useEffect(() => {
@@ -39,11 +53,12 @@ export function Gallery() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, go]);
 
-  const current = index === null ? null : photos[index];
-  const feature = photos[featureIndex];
-  const restIndexes = photos
-    .map((_, i) => i)
-    .filter((i) => i !== featureIndex);
+  const openPhoto = (src: string) => {
+    const i = visible.findIndex((p) => p.src === src);
+    if (i >= 0) setIndex(i);
+  };
+
+  const current = index === null ? null : visible[index];
 
   return (
     <section
@@ -52,8 +67,6 @@ export function Gallery() {
     >
       <div className="shell">
         <SectionHead
-          label="Fotogalerie"
-          align="between"
           title={
             <>
               Hotové <span className="text-steel">zakázky</span>
@@ -61,81 +74,118 @@ export function Gallery() {
           }
           lead="Rozvaděče, elektroměrové pilíře, přípojky i revize. Kliknutím se fotka otevře na celou obrazovku."
         />
-      </div>
 
-      {/* Úvodní záběr přes celou šířku, zbytek pak jako hustá mozaika. */}
-      <Reveal className="mt-14">
-        <button
-          type="button"
-          onClick={() => setIndex(featureIndex)}
-          aria-label={`Zvětšit fotku: ${feature.caption}`}
-          className="group relative block h-[54svh] w-full overflow-hidden bg-ink lg:h-[72svh]"
-        >
-          <Image
-            src={feature.src}
-            alt={feature.alt}
-            fill
-            sizes="100vw"
-            className="object-cover object-center brightness-95 transition-[filter] duration-700 group-hover:brightness-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0">
-            <div className="shell flex items-end justify-between gap-6 pb-8">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-rail text-paper/60">
-                  Přípojka ČEZ
-                </p>
-                <p className="mt-3 max-w-[20ch] font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-tightest text-paper">
-                  {feature.caption}
-                </p>
-              </div>
-              <span className="mb-2 hidden h-12 w-12 shrink-0 items-center justify-center border border-white/40 text-paper transition-colors duration-300 group-hover:border-signal group-hover:bg-signal sm:flex">
-                <Maximize2 className="h-4 w-4" strokeWidth={1.75} />
-              </span>
-            </div>
-          </div>
-        </button>
-      </Reveal>
-
-      <div className="mx-auto mt-4 w-full max-w-[104rem] px-4 sm:px-6">
-        <div className="columns-2 gap-4 lg:columns-3 [&>*]:mb-4">
-          {restIndexes.map((idx, n) => {
-            const p = photos[idx];
+        <div className="mt-10 flex flex-wrap gap-2">
+          {photoGroups.map((g) => {
+            const count =
+              g.id === 'vse'
+                ? photos.length
+                : photos.filter((p) => p.group === g.id).length;
+            const active = filter === g.id;
             return (
-              <Reveal
-                key={p.src}
-                delay={(n % 3) * 0.05}
-                className="break-inside-avoid"
+              <button
+                key={g.id}
+                type="button"
+                onClick={() => {
+                  setFilter(g.id);
+                  setIndex(null);
+                }}
+                aria-pressed={active}
+                className={cn(
+                  'inline-flex items-center gap-2.5 border px-4 py-2.5 text-[13.5px] transition-colors duration-200',
+                  active
+                    ? 'border-ink bg-ink text-paper'
+                    : 'border-line-strong text-ink-soft hover:border-ink hover:text-ink',
+                )}
               >
-                <button
-                  type="button"
-                  onClick={() => setIndex(idx)}
-                  className="group relative block w-full overflow-hidden bg-paper-deep text-left"
-                  aria-label={`Zvětšit fotku: ${p.caption}`}
+                {g.label}
+                <span
+                  className={cn(
+                    'font-mono text-[11px]',
+                    active ? 'text-paper/50' : 'text-ink-muted',
+                  )}
                 >
-                  <Image
-                    src={p.src}
-                    alt={p.alt}
-                    width={p.w}
-                    height={p.h}
-                    sizes="(max-width: 640px) 50vw, 33vw"
-                    className="h-auto w-full brightness-[0.97] transition-[filter] duration-500 group-hover:brightness-105"
-                  />
-                  <span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-signal transition-transform duration-500 ease-out group-hover:scale-x-100" />
-                  <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-4 p-4 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-                    <span className="font-mono text-[11.5px] leading-snug text-paper">
-                      {p.caption}
-                    </span>
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/40 text-paper">
-                      <Plus className="h-4 w-4" strokeWidth={1.75} />
-                    </span>
-                  </span>
-                </button>
-              </Reveal>
+                  {count}
+                </span>
+              </button>
             );
           })}
         </div>
+      </div>
+
+      {/* Úvodní záběr přes celou šířku, zbytek pak jako hustá mozaika. */}
+      {(filter === 'vse' || feature.group === filter) && (
+        <Reveal className="mt-10">
+          <button
+            type="button"
+            onClick={() => openPhoto(feature.src)}
+            aria-label={`Zvětšit fotku: ${feature.caption}`}
+            className="group relative block h-[54svh] w-full overflow-hidden bg-ink lg:h-[72svh]"
+          >
+            <Image
+              src={feature.src}
+              alt={feature.alt}
+              fill
+              sizes="100vw"
+              className="object-cover object-center brightness-95 transition-[filter] duration-700 group-hover:brightness-105"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0">
+              <div className="shell flex items-end justify-between gap-6 pb-8">
+                <p className="max-w-[20ch] font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-tightest text-paper">
+                  {feature.caption}
+                </p>
+                <span className="mb-2 hidden h-12 w-12 shrink-0 items-center justify-center border border-white/40 text-paper transition-colors duration-300 group-hover:border-signal group-hover:bg-signal sm:flex">
+                  <Maximize2 className="h-4 w-4" strokeWidth={1.75} />
+                </span>
+              </div>
+            </div>
+          </button>
+        </Reveal>
+      )}
+
+      <div className="mx-auto mt-4 w-full max-w-[104rem] px-4 sm:px-6">
+        <motion.div
+          key={filter}
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.35, ease: EASE }}
+          className="columns-2 gap-4 lg:columns-3 [&>*]:mb-4"
+        >
+          {mosaic.map((p, n) => (
+            <Reveal
+              key={p.src}
+              delay={(n % 3) * 0.05}
+              className="break-inside-avoid"
+            >
+              <button
+                type="button"
+                onClick={() => openPhoto(p.src)}
+                className="group relative block w-full overflow-hidden bg-paper-deep text-left"
+                aria-label={`Zvětšit fotku: ${p.caption}`}
+              >
+                <Image
+                  src={p.src}
+                  alt={p.alt}
+                  width={p.w}
+                  height={p.h}
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                  className="h-auto w-full brightness-[0.97] transition-[filter] duration-500 group-hover:brightness-105"
+                />
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-signal transition-transform duration-500 ease-out group-hover:scale-x-100" />
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-4 p-4 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className="font-mono text-[11.5px] leading-snug text-paper">
+                    {p.caption}
+                  </span>
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/40 text-paper">
+                    <Plus className="h-4 w-4" strokeWidth={1.75} />
+                  </span>
+                </span>
+              </button>
+            </Reveal>
+          ))}
+        </motion.div>
       </div>
 
       <Dialog.Root open={open} onOpenChange={(o) => !o && setIndex(null)}>
@@ -150,7 +200,7 @@ export function Gallery() {
             <div className="flex items-center justify-between px-5 py-5 sm:px-8">
               <span className="font-mono text-[12px] tracking-tight text-paper/60">
                 {index === null ? '' : String(index + 1).padStart(2, '0')}
-                <span className="text-paper/30"> / {photos.length}</span>
+                <span className="text-paper/30"> / {visible.length}</span>
               </span>
               <Dialog.Close
                 aria-label="Zavřít"

@@ -1,7 +1,7 @@
 import { Header } from '@/components/header';
 import { Hero } from '@/components/hero';
 import { About } from '@/components/about';
-import { Band } from '@/components/band';
+import { BeforeAfter } from '@/components/before-after';
 import { Services } from '@/components/services';
 import { Revize } from '@/components/revize';
 import { Process } from '@/components/process';
@@ -17,7 +17,7 @@ export default function Page() {
       <main id="obsah">
         <Hero />
         <About />
-        <Band />
+        <BeforeAfter />
         <Services />
         <Revize />
         <Process />

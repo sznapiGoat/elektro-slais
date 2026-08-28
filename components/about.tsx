@@ -26,7 +26,6 @@ export function About() {
           <div className="w-full px-5 py-20 sm:px-8 lg:py-28 lg:pl-14 xl:pl-20 lg:pr-[max(2rem,calc((100vw-78rem)/2))]">
             <div className="max-w-[52ch]">
               <SectionHead
-                label="O mně"
                 title={
                   <>
                     Elektrikář, který si po sobě

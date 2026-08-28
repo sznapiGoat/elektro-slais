@@ -151,19 +151,30 @@ export const steps = [
   },
 ];
 
+export type PhotoGroup = 'rozvadece' | 'pripojky' | 'instalace';
+
 export type Photo = {
   src: string;
   alt: string;
   caption: string;
+  group: PhotoGroup;
   w: number;
   h: number;
 };
+
+export const photoGroups: Array<{ id: PhotoGroup | 'vse'; label: string }> = [
+  { id: 'vse', label: 'Vše' },
+  { id: 'rozvadece', label: 'Rozvaděče' },
+  { id: 'pripojky', label: 'Přípojky a elektroměry' },
+  { id: 'instalace', label: 'Instalace a revize' },
+];
 
 export const photos: Photo[] = [
   {
     src: '/fotky/rozvadec-bytovy-zapojeni.jpg',
     alt: 'Otevřený rozvaděč rodinného domu s jističi a proudovými chrániči, vodiče připravené k ukončení',
     caption: 'Rozvaděč rodinného domu při zapojování',
+    group: 'rozvadece',
     w: 1440,
     h: 1920,
   },
@@ -171,6 +182,7 @@ export const photos: Photo[] = [
     src: '/fotky/pilir-elektromer-jistic.jpg',
     alt: 'Otevřená pilířová skříň s osazeným elektroměrem, hlavním jističem a dokumentací',
     caption: 'Elektroměrový pilíř před předáním',
+    group: 'pripojky',
     w: 1440,
     h: 1920,
   },
@@ -178,6 +190,7 @@ export const photos: Photo[] = [
     src: '/fotky/rozvadec-puvodni-pojistky.jpg',
     alt: 'Starší elektroměrový rozvaděč s pojistkovými odpojovači a pásovinami před výměnou',
     caption: 'Původní stav před výměnou rozvaděče',
+    group: 'rozvadece',
     w: 1920,
     h: 1440,
   },
@@ -185,6 +198,7 @@ export const photos: Photo[] = [
     src: '/fotky/rozvadec-rady-jisticu.jpg',
     alt: 'Vystrojený rozvaděč s pěti řadami jističů a proudových chráničů',
     caption: 'Vystrojený rozvaděč, pět řad okruhů',
+    group: 'rozvadece',
     w: 1436,
     h: 1920,
   },
@@ -192,6 +206,7 @@ export const photos: Photo[] = [
     src: '/fotky/revize-mereni-zasuvky.jpg',
     alt: 'Revizní přístroj měřící impedanci zásuvkového okruhu, adaptér zapojený v zásuvce',
     caption: 'Měření impedance smyčky při revizi',
+    group: 'instalace',
     w: 1440,
     h: 1920,
   },
@@ -199,6 +214,7 @@ export const photos: Photo[] = [
     src: '/fotky/pripojnice-hlavni-jistic.jpg',
     alt: 'Přípojnicový systém s hlavním jističem, měděnými pásovinami a nářadím při montáži',
     caption: 'Hlavní jistič na přípojnicovém systému',
+    group: 'rozvadece',
     w: 1445,
     h: 1920,
   },
@@ -206,6 +222,7 @@ export const photos: Photo[] = [
     src: '/fotky/krabice-zasuvky-vodice.jpg',
     alt: 'Tři přístrojové krabice ve stěně s vyvedenými vodiči a rozebraná zásuvka',
     caption: 'Příprava zásuvkového okruhu',
+    group: 'instalace',
     w: 1436,
     h: 1920,
   },
@@ -213,6 +230,7 @@ export const photos: Photo[] = [
     src: '/fotky/rozvadec-cihlova-stena.jpg',
     alt: 'Nový uzavřený rozvaděč osazený na cihlové stěně, kabely vedené v chráničkách',
     caption: 'Rozvaděč osazený na hrubé stavbě',
+    group: 'rozvadece',
     w: 1445,
     h: 1920,
   },
@@ -220,6 +238,7 @@ export const photos: Photo[] = [
     src: '/fotky/pilir-pripojka-hranice-pozemku.jpg',
     alt: 'Zděný pilíř s přípojkovou skříní na hranici pozemku u komunikace',
     caption: 'Přípojkový pilíř na hranici pozemku',
+    group: 'pripojky',
     w: 1440,
     h: 1920,
   },
@@ -227,6 +246,7 @@ export const photos: Photo[] = [
     src: '/fotky/rozvadec-prestavba-stykace.jpg',
     alt: 'Rozpracovaný rozvaděč se stykači, svorkovnicemi a dočasně vyvedenými vodiči',
     caption: 'Přestavba stávajícího rozvaděče',
+    group: 'rozvadece',
     w: 1436,
     h: 1920,
   },
@@ -234,6 +254,7 @@ export const photos: Photo[] = [
     src: '/fotky/rozvadec-bytovy-dum.jpg',
     alt: 'Vysoký rozvaděč bytového domu s několika řadami jističů a svazky vodičů',
     caption: 'Rozvaděč bytového domu',
+    group: 'rozvadece',
     w: 913,
     h: 1920,
   },
@@ -241,6 +262,7 @@ export const photos: Photo[] = [
     src: '/fotky/pilir-elektromerovy-osazeny.jpg',
     alt: 'Nová pilířová skříň osazená jističi, zapojená a připravená k zazdění',
     caption: 'Osazená pilířová skříň',
+    group: 'pripojky',
     w: 1440,
     h: 1920,
   },
@@ -248,6 +270,7 @@ export const photos: Photo[] = [
     src: '/fotky/rozvadec-elektromerovy-montaz.jpg',
     alt: 'Elektroměrová skříň s hlavními pojistkami a přívodním kabelem během montáže',
     caption: 'Montáž elektroměrové skříně',
+    group: 'pripojky',
     w: 913,
     h: 1920,
   },
@@ -255,6 +278,7 @@ export const photos: Photo[] = [
     src: '/fotky/rozvadec-hotovy-chodba.jpg',
     alt: 'Dokončený rozvaděč se zavřenými dvířky na stěně chodby domu',
     caption: 'Hotový rozvaděč po dokončení',
+    group: 'rozvadece',
     w: 1440,
     h: 1920,
   },
@@ -262,46 +286,58 @@ export const photos: Photo[] = [
     src: '/fotky/rozvadec-zapusteny-stena.jpg',
     alt: 'Zapuštěný rozvaděč se zavřeným bílým krytem, zarovnaný do stěny',
     caption: 'Zapuštěný rozvaděč po předání',
+    group: 'rozvadece',
     w: 1440,
     h: 1920,
   },
 ];
 
-export const pricing = [
+export type PriceGroup = {
+  title: string;
+  lead: { label: string; price: string; unit: string };
+  note: string;
+  rows: Array<{ label: string; value: string }>;
+};
+
+export const priceGroups: PriceGroup[] = [
   {
-    title: 'Běžná oprava',
-    price: '600 Kč / hod',
-    note: 'Za každou započatou hodinu, plus materiál potřebný k opravě.',
+    title: 'Opravy',
+    lead: {
+      label: 'Běžná oprava',
+      price: '600 Kč',
+      unit: 'za každou započatou hodinu',
+    },
+    note: 'K hodinové sazbě se připočítává materiál potřebný k opravě.',
+    rows: [
+      { label: 'Pohotovostní výjezd po 18:00', value: '+ 800 Kč' },
+      { label: 'Sobota, neděle a svátky', value: '+ 400 Kč' },
+    ],
   },
   {
-    title: 'Pohotovostní výjezd po 18:00',
-    price: '+ 800 Kč',
-    note: 'K ceně běžné opravy.',
+    title: 'Revize',
+    lead: {
+      label: 'Revize spotřebičů',
+      price: '80 Kč',
+      unit: 'za kus, do 20 kusů',
+    },
+    note: 'Do 50 kusů 60 Kč za kus, nad 50 kusů dle domluvy a počtu spotřebičů.',
+    rows: [
+      { label: 'Revize elektroinstalace', value: 'Dle rozsahu' },
+      { label: 'Revize hromosvodů a strojů', value: 'Dle rozsahu' },
+    ],
   },
   {
-    title: 'Sobota, neděle a svátky',
-    price: '+ 400 Kč',
-    note: 'Příplatek k ceně běžné opravy.',
-  },
-  {
-    title: 'Revize spotřebičů',
-    price: '80 / 60 Kč za kus',
-    note: 'Do 20 ks 80 Kč, do 50 ks 60 Kč, nad 50 ks dle domluvy a počtu spotřebičů.',
-  },
-  {
-    title: 'Revize elektroinstalace',
-    price: 'Dle rozsahu',
-    note: 'Pro bližší informace k ceně mě neváhejte kontaktovat.',
-  },
-  {
-    title: 'Elektroinstalace bytu nebo domu',
-    price: 'Po domluvě',
-    note: 'Cenu domluvíme telefonicky nebo e-mailem podle rozsahu zakázky.',
-  },
-  {
-    title: 'Výměna elektroměrového rozvaděče',
-    price: 'Po domluvě',
-    note: 'Cenu domluvíme telefonicky nebo e-mailem podle rozsahu zakázky.',
+    title: 'Zakázky na míru',
+    lead: {
+      label: 'Elektroinstalace bytu nebo domu',
+      price: 'Po domluvě',
+      unit: 'podle velikosti a rozsahu',
+    },
+    note: 'Cenu domluvíme telefonicky nebo e-mailem, podle toho, co je potřeba udělat.',
+    rows: [
+      { label: 'Výměna elektroměrového rozvaděče', value: 'Po domluvě' },
+      { label: 'Přípojka ČEZ a pilíř', value: 'Po domluvě' },
+    ],
   },
 ];
 

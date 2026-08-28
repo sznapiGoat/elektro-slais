@@ -9,7 +9,7 @@ export function SectionHead({
   tone = 'light',
   className,
 }: {
-  label: string;
+  label?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   align?: 'left' | 'between';
@@ -26,30 +26,32 @@ export function SectionHead({
       )}
     >
       <Reveal>
-        <div
-          className={cn(
-            'flex items-center gap-3',
-            tone === 'dark' ? 'text-paper/50' : 'text-ink-muted',
-          )}
-        >
-          <span
+        {label ? (
+          <div
             className={cn(
-              'h-px w-8',
-              tone === 'dark' ? 'bg-paper/25' : 'bg-line-strong',
-            )}
-          />
-          <span
-            className={cn(
-              'font-mono text-[11px] uppercase tracking-rail',
-              tone === 'dark' ? 'text-paper/55' : 'text-ink-muted',
+              'mb-5 flex items-center gap-3',
+              tone === 'dark' ? 'text-paper/50' : 'text-ink-muted',
             )}
           >
-            {label}
-          </span>
-        </div>
+            <span
+              className={cn(
+                'h-px w-8',
+                tone === 'dark' ? 'bg-paper/25' : 'bg-line-strong',
+              )}
+            />
+            <span
+              className={cn(
+                'font-mono text-[11px] uppercase tracking-rail',
+                tone === 'dark' ? 'text-paper/55' : 'text-ink-muted',
+              )}
+            >
+              {label}
+            </span>
+          </div>
+        ) : null}
         <h2
           className={cn(
-            'mt-5 max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-tightest text-balance',
+            'max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-tightest text-balance',
             tone === 'dark' ? 'text-paper' : 'text-ink',
           )}
         >

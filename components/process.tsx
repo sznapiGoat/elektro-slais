@@ -44,8 +44,6 @@ export function Process() {
     <section id="prace" className="scroll-mt-20 py-20 lg:py-28">
       <div className="shell">
         <SectionHead
-          label="Naše práce"
-          align="between"
           title={
             <>
               Celá zakázka <span className="text-steel">v jedněch rukou</span>
