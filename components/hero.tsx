@@ -67,14 +67,16 @@ export function Hero() {
         </motion.div>
 
         {/* Clona drží text čitelný a nechává fotku dýchat vpravo. */}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/45" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/85 to-ink/92 lg:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/72 to-ink/15 lg:block" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/40" />
 
-        <div className="shell relative w-full pb-32 pt-[110px] lg:pb-40 lg:pt-[130px]">
-          <motion.div
-            {...rise(0.05)}
-            className="flex items-center gap-3 text-paper/60"
-          >
+        <div className="shell relative grid w-full grid-cols-1 items-end gap-12 pb-32 pt-[110px] lg:grid-cols-12 lg:pb-40 lg:pt-[130px]">
+          <div className="lg:col-span-7">
+            <motion.div
+              {...rise(0.05)}
+              className="flex items-center gap-3 text-paper/60"
+            >
             <span className="flex items-end gap-[3px]" aria-hidden="true">
               <span className="block h-3 w-[3px] bg-paper/70" />
               <span className="block h-5 w-[3px] bg-signal" />
@@ -114,8 +116,8 @@ export function Hero() {
             {...rise(0.3)}
             className="mt-9 max-w-[40ch] text-[17px] leading-relaxed text-paper/75 text-pretty"
           >
-            Elektrikář a revizní technik. Instalace, opravy a rozvaděče pro byty,
-            domy i průmysl.
+            Od jedné zásuvky po kompletní rozvaděč s revizní zprávou. Byty,
+            domy i průmysl, opravy včetně výjezdů po 18:00.
           </motion.p>
 
           <motion.div {...rise(0.38)} className="mt-10 flex flex-wrap gap-3">
@@ -132,7 +134,36 @@ export function Hero() {
             >
               <a href="#galerie">Prohlédnout práce</a>
             </Button>
-          </motion.div>
+            </motion.div>
+          </div>
+
+          {/* Druhý záběr dá hero hloubku a rovnou ukáže, že sem patří i revize. */}
+          <motion.figure
+            initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: reduce ? 0 : 0.45, ease: EASE }}
+            className="hidden lg:col-span-5 lg:block lg:justify-self-end"
+          >
+            <div className="w-[300px] border border-white/15 bg-ink/70 p-2 backdrop-blur-sm xl:w-[340px]">
+              <div className="relative aspect-[3/4] w-full overflow-hidden">
+                <Image
+                  src="/fotky/revize-mereni-zasuvky.jpg"
+                  alt="Revizní přístroj měřící impedanci zásuvkového okruhu, adaptér zapojený v zásuvce"
+                  fill
+                  sizes="340px"
+                  className="object-cover"
+                />
+              </div>
+              <figcaption className="flex items-baseline justify-between gap-3 px-1 pb-1 pt-3">
+                <span className="font-mono text-[10.5px] uppercase tracking-rail text-paper/55">
+                  Revize
+                </span>
+                <span className="font-mono text-[11.5px] text-paper/80">
+                  Měření impedance smyčky
+                </span>
+              </figcaption>
+            </div>
+          </motion.figure>
         </div>
       </div>
 
