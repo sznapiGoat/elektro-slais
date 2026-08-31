@@ -75,13 +75,8 @@ export function Hero() {
           <div className="lg:col-span-7">
             <motion.div
               {...rise(0.05)}
-              className="flex items-center gap-3 text-paper/60"
+              className="flex items-center text-paper/60"
             >
-            <span className="flex items-end gap-[3px]" aria-hidden="true">
-              <span className="block h-3 w-[3px] bg-paper/70" />
-              <span className="block h-5 w-[3px] bg-signal" />
-              <span className="block h-2 w-[3px] bg-paper/70" />
-            </span>
             <span className="font-mono text-[11px] uppercase tracking-rail">
               Elektroinstalace a revize
             </span>
@@ -136,34 +131,6 @@ export function Hero() {
             </Button>
             </motion.div>
           </div>
-
-          {/* Druhý záběr dá hero hloubku a rovnou ukáže, že sem patří i revize. */}
-          <motion.figure
-            initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: reduce ? 0 : 0.45, ease: EASE }}
-            className="hidden lg:col-span-5 lg:block lg:justify-self-end"
-          >
-            <div className="w-[300px] border border-white/15 bg-ink/70 p-2 backdrop-blur-sm xl:w-[340px]">
-              <div className="relative aspect-[3/4] w-full overflow-hidden">
-                <Image
-                  src="/fotky/revize-mereni-zasuvky.jpg"
-                  alt="Revizní přístroj měřící impedanci zásuvkového okruhu, adaptér zapojený v zásuvce"
-                  fill
-                  sizes="340px"
-                  className="object-cover"
-                />
-              </div>
-              <figcaption className="flex items-baseline justify-between gap-3 px-1 pb-1 pt-3">
-                <span className="font-mono text-[10.5px] uppercase tracking-rail text-paper/55">
-                  Revize
-                </span>
-                <span className="font-mono text-[11.5px] text-paper/80">
-                  Měření impedance smyčky
-                </span>
-              </figcaption>
-            </div>
-          </motion.figure>
         </div>
       </div>
 
