@@ -51,7 +51,7 @@ export function Wordmark({
         </span>
         <span
           className={cn(
-            'mt-1 font-mono text-[11px] uppercase tracking-[0.14em]',
+            'mt-1 text-[12px]',
             tone === 'paper' ? 'text-paper/75' : 'text-ink-muted',
           )}
         >

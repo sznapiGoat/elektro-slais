@@ -62,7 +62,7 @@ export function BeforeAfter() {
                 />
                 <span
                   className={cn(
-                    'absolute left-0 top-0 px-4 py-2.5 font-mono text-[12px] uppercase tracking-rail',
+                    'absolute left-0 top-0 px-3 py-2 text-[14px] font-medium',
                     i === 0
                       ? 'bg-ink/85 text-paper/80'
                       : 'bg-signal text-white',
@@ -83,7 +83,7 @@ export function BeforeAfter() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.65, ease: EASE }}
-          className="mt-12 max-w-[52ch] font-mono text-[12px] leading-relaxed text-paper/65"
+          className="mt-12 max-w-[52ch] text-[14px] leading-relaxed text-paper/65"
         >
           Dvě různé zakázky, ne stejný rozvaděč před opravou a po ní. Kompletní
           výměna i montáž nového elektroměrového rozvaděče včetně navýšení

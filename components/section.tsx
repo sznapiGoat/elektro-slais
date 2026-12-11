@@ -2,14 +2,12 @@ import { Reveal } from '@/components/ui/reveal';
 import { cn } from '@/lib/utils';
 
 export function SectionHead({
-  label,
   title,
   lead,
   align = 'left',
   tone = 'light',
   className,
 }: {
-  label?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   align?: 'left' | 'between';
@@ -26,29 +24,6 @@ export function SectionHead({
       )}
     >
       <Reveal>
-        {label ? (
-          <div
-            className={cn(
-              'mb-5 flex items-center gap-3',
-              tone === 'dark' ? 'text-paper/50' : 'text-ink-muted',
-            )}
-          >
-            <span
-              className={cn(
-                'h-px w-8',
-                tone === 'dark' ? 'bg-paper/25' : 'bg-line-strong',
-              )}
-            />
-            <span
-              className={cn(
-                'font-mono text-[12px] uppercase tracking-rail',
-                tone === 'dark' ? 'text-paper/55' : 'text-ink-muted',
-              )}
-            >
-              {label}
-            </span>
-          </div>
-        ) : null}
         <h2
           className={cn(
             'max-w-[18ch] font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-tightest text-balance',

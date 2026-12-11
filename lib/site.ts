@@ -8,81 +8,57 @@ export const site = {
   url: 'https://elektroinstalace-pavel-slais.cz',
 } as const;
 
-export type Service = {
-  id: string;
+export type Offer = {
   title: string;
-  lead: string;
-  points: string[];
-  photo: string;
-  photoAlt: string;
+  body: string;
+  price: string;
+  unit?: string;
 };
 
-export const services: Service[] = [
+/** Služby a ceny v jednom seznamu. Čísla jsou z původního ceníku klienta. */
+export const offer: Offer[] = [
   {
-    id: 'elektroinstalace',
-    title: 'Elektroinstalace',
-    lead: 'Kompletní elektroinstalace bytů, domů, průmyslových a komerčních prostor i veřejného osvětlení.',
-    points: [
-      'Byty, rodinné domy, bytové domy',
-      'Obchody, kanceláře, prodejny, restaurace',
-      'Průmyslové prostory a veřejné osvětlení',
-    ],
-    photo: '/fotky/rozvadec-cihlova-stena.jpg',
-    photoAlt:
-      'Nový uzavřený rozvaděč osazený na cihlové stěně, kabely vedené v chráničkách',
-  },
-  {
-    id: 'opravy',
     title: 'Opravy a údržba',
-    lead: 'Kompletní opravy elektroinstalací a zařízení do 1000 V střídavých a 1500 V stejnosměrných.',
-    points: [
-      'Od výměny zásuvky po dohledání poruchy',
-      'Montáž svítidel a nových okruhů',
-      'Pravidelná údržba zařízení',
-    ],
-    photo: '/fotky/rozvadec-prestavba-stykace.jpg',
-    photoAlt:
-      'Rozpracovaný rozvaděč se stykači, svorkovnicemi a dočasně vyvedenými vodiči',
+    body: 'Od výměny zásuvky nebo montáže světla po dohledání poruchy. Zařízení do 1000 V střídavých a 1500 V stejnosměrných.',
+    price: '600 Kč',
+    unit: 'za započatou hodinu + materiál',
   },
   {
-    id: 'rozvadece',
+    title: 'Revize spotřebičů',
+    body: 'Do 50 kusů 60 Kč za kus, nad 50 kusů podle domluvy.',
+    price: '80 Kč',
+    unit: 'za kus, do 20 kusů',
+  },
+  {
+    title: 'Revize elektroinstalace, hromosvodů a strojů',
+    body: 'Výchozí i pravidelné revize rodinných a bytových domů, provozoven a průmyslových budov.',
+    price: 'Dle rozsahu',
+  },
+  {
+    title: 'Elektroinstalace bytů, domů a provozoven',
+    body: 'Hrubá instalace, drážkování, tahání kabelů, uzemnění, vystrojení rozvaděče až po revizi.',
+    price: 'Po domluvě',
+  },
+  {
     title: 'Elektroměrové rozvaděče',
-    lead: 'Kompletní výměna i montáž zcela nového elektroměrového rozvaděče, včetně navýšení hlavního jističe.',
-    points: [
-      'Výměna a montáž elektroměrového rozvaděče',
-      'Navýšení hlavního jističe před elektroměrem',
-      'Přípojky ČEZ a přípojkové pilíře',
-    ],
-    photo: '/fotky/pilir-elektromerovy-osazeny.jpg',
-    photoAlt:
-      'Nová pilířová skříň osazená jističi, zapojená a připravená k zazdění',
+    body: 'Výměna i montáž nového elektroměrového rozvaděče včetně navýšení hlavního jističe.',
+    price: 'Po domluvě',
   },
   {
-    id: 'revize',
-    title: 'Revize',
-    lead: 'Revize vyhrazených elektrických zařízení bez omezení napětí v rozsahu E1A.',
-    points: [
-      'Elektroinstalace a hromosvody',
-      'Trafostanice a VN přípoje',
-      'Spotřebiče, stroje a strojní zařízení',
-    ],
-    photo: '/fotky/rozvadec-bytovy-dum.jpg',
-    photoAlt:
-      'Vysoký rozvaděč bytového domu s několika řadami jističů a svazky vodičů',
+    title: 'Přípojky ČEZ a pilíře',
+    body: 'Přípojkový pilíř na hranici pozemku, osazení a vše až po připojení k distribuční síti.',
+    price: 'Po domluvě',
   },
   {
-    id: 'vn',
     title: 'Vysoké napětí',
-    lead: 'Kompletní služby v oblasti VN od servisu, údržby a kontrol po dodávku VN a NN rozvoden.',
-    points: [
-      'Servis, údržba a kontroly VN',
-      'Dodávka VN a NN rozvoden',
-      'Revize trafostanic a VN přípojů',
-    ],
-    photo: '/fotky/rozvadec-rady-jisticu.jpg',
-    photoAlt:
-      'Vystrojený rozvaděč s pěti řadami jističů a proudových chráničů',
+    body: 'Servis, údržba a kontroly VN, dodávka VN a NN rozvoden, revize trafostanic.',
+    price: 'Po domluvě',
   },
+];
+
+export const surcharges = [
+  { label: 'Pohotovostní výjezd po 18:00', value: '+ 800 Kč' },
+  { label: 'Sobota, neděle a svátky', value: '+ 400 Kč' },
 ];
 
 export const revizePoints = [
@@ -97,57 +73,6 @@ export const revizePoints = [
   {
     title: 'Spotřebiče a stroje',
     body: 'Revize a kontroly spotřebičů, kontrola strojů a strojních zařízení.',
-  },
-];
-
-export const steps = [
-  {
-    label: 'Přípojka',
-    title: 'Přípojka ČEZ',
-    body: 'Přípojkový pilíř na hranici pozemku, osazení a vše až po připojení distribuční sítí.',
-    photo: '/fotky/pilir-pripojka-hranice-pozemku.jpg',
-    photoAlt:
-      'Zděný pilíř s přípojkovou skříní na hranici pozemku u komunikace',
-  },
-  {
-    label: 'Hrubá',
-    title: 'Hrubá elektroinstalace',
-    body: 'Drážkování, tahání kabelů, osazení krabic a příprava všech okruhů před omítkami.',
-    photo: '/fotky/krabice-zasuvky-vodice.jpg',
-    photoAlt:
-      'Tři přístrojové krabice ve stěně s vyvedenými vodiči a rozebraná zásuvka',
-  },
-  {
-    label: 'Zemnění',
-    title: 'Uzemnění',
-    body: 'Zemnící soustava a pospojování, základ, na kterém stojí bezpečnost celé instalace.',
-    photo: '/fotky/rozvadec-elektromerovy-montaz.jpg',
-    photoAlt:
-      'Elektroměrová skříň s hlavními pojistkami a zemnícím vodičem během montáže',
-  },
-  {
-    label: 'Rozvaděč',
-    title: 'Vystrojení a usazení rozvaděče',
-    body: 'Vystrojení jističi a chrániči, popis okruhů, ukončení vodičů a usazení na místě.',
-    photo: '/fotky/rozvadec-rady-jisticu.jpg',
-    photoAlt:
-      'Vystrojený rozvaděč s pěti řadami jističů a proudových chráničů',
-  },
-  {
-    label: 'Elektroměr',
-    title: 'Elektroměrový rozvaděč',
-    body: 'Výměna nebo montáž nového elektroměrového rozvaděče včetně navýšení hlavního jističe.',
-    photo: '/fotky/pilir-elektromer-jistic.jpg',
-    photoAlt:
-      'Otevřená pilířová skříň s osazeným elektroměrem, hlavním jističem a dokumentací',
-  },
-  {
-    label: 'Revize',
-    title: 'Revize a předání',
-    body: 'Proměření, revizní zpráva a předání hotové instalace se vším, co k ní patří.',
-    photo: '/fotky/revize-mereni-zasuvky.jpg',
-    photoAlt:
-      'Revizní přístroj měřící impedanci zásuvkového okruhu, adaptér zapojený v zásuvce',
   },
 ];
 
@@ -292,61 +217,10 @@ export const photos: Photo[] = [
   },
 ];
 
-export type PriceGroup = {
-  title: string;
-  lead: { label: string; price: string; unit: string };
-  note: string;
-  rows: Array<{ label: string; value: string }>;
-};
-
-export const priceGroups: PriceGroup[] = [
-  {
-    title: 'Opravy',
-    lead: {
-      label: 'Běžná oprava',
-      price: '600 Kč',
-      unit: 'za každou započatou hodinu',
-    },
-    note: 'K hodinové sazbě se připočítává materiál potřebný k opravě.',
-    rows: [
-      { label: 'Pohotovostní výjezd po 18:00', value: '+ 800 Kč' },
-      { label: 'Sobota, neděle a svátky', value: '+ 400 Kč' },
-    ],
-  },
-  {
-    title: 'Revize',
-    lead: {
-      label: 'Revize spotřebičů',
-      price: '80 Kč',
-      unit: 'za kus, do 20 kusů',
-    },
-    note: 'Do 50 kusů 60 Kč za kus, nad 50 kusů dle domluvy a počtu spotřebičů.',
-    rows: [
-      { label: 'Revize elektroinstalace', value: 'Dle rozsahu' },
-      { label: 'Revize hromosvodů a strojů', value: 'Dle rozsahu' },
-    ],
-  },
-  {
-    title: 'Zakázky na míru',
-    lead: {
-      label: 'Elektroinstalace bytu nebo domu',
-      price: 'Po domluvě',
-      unit: 'podle velikosti a rozsahu',
-    },
-    note: 'Cenu domluvíme telefonicky nebo e-mailem, podle toho, co je potřeba udělat.',
-    rows: [
-      { label: 'Výměna elektroměrového rozvaděče', value: 'Po domluvě' },
-      { label: 'Přípojka ČEZ a pilíř', value: 'Po domluvě' },
-    ],
-  },
-];
-
 export const nav = [
-  { href: '#o-mne', label: 'O mně' },
-  { href: '#sluzby', label: 'Služby' },
-  { href: '#cenik', label: 'Ceník' },
-  { href: '#revize', label: 'Revize' },
-  { href: '#prace', label: 'Naše práce' },
+  { href: '#sluzby', label: 'Služby a ceny' },
   { href: '#galerie', label: 'Fotogalerie' },
+  { href: '#revize', label: 'Revize' },
+  { href: '#o-mne', label: 'O mně' },
   { href: '#kontakt', label: 'Kontakt' },
 ];

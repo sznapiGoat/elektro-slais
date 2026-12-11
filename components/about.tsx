@@ -1,13 +1,12 @@
 import Image from 'next/image';
 import { Reveal } from '@/components/ui/reveal';
-import { SectionHead } from '@/components/section';
 
 export function About() {
   return (
     <section id="o-mne" className="scroll-mt-20">
       <div className="grid grid-cols-1 lg:grid-cols-2">
         {/* Fotka drží celou levou polovinu až k okraji obrazovky. */}
-        <div className="relative aspect-[4/5] w-full sm:aspect-[3/2] lg:aspect-auto lg:min-h-[760px]">
+        <div className="relative aspect-[4/3] w-full lg:aspect-auto lg:min-h-[640px]">
           <Image
             src="/fotky/pripojnice-hlavni-jistic.jpg"
             alt="Přípojnicový systém s hlavním jističem, měděnými pásovinami a nářadím při montáži"
@@ -15,58 +14,27 @@ export function About() {
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover object-center"
           />
-          <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/80 to-transparent p-5 pt-16">
-            <p className="font-mono text-[12px] uppercase tracking-rail text-paper/80">
-              Hlavní jistič na přípojnicovém systému
-            </p>
-          </div>
         </div>
 
         <div className="flex items-center bg-paper">
-          <div className="w-full px-5 py-20 sm:px-8 lg:py-28 lg:pl-14 xl:pl-20 lg:pr-[max(2rem,calc((100vw-78rem)/2))]">
-            <div className="max-w-[52ch]">
-              <SectionHead
-                title="Elektrikář, který si po sobě udělá i revizi"
-              />
-
-              <div className="mt-8 space-y-5 text-[16px] leading-relaxed text-ink-soft text-pretty">
-                <Reveal delay={0.06}>
-                  <p>
-                    Zabývám se montážemi, opravami a údržbou veškerých
-                    elektroinstalačních zařízení a součástí s tím
-                    souvisejících. Provádím komplexní revize elektroinstalace do
-                    1000 V i revize spotřebičů.
-                  </p>
-                </Reveal>
-                <Reveal delay={0.12}>
-                  <p>
-                    Kompletní elektroinstalace bytů, domů, průmyslových a
-                    komerčních prostor, tedy obchodů, kanceláří, prodejen i
-                    restaurací. Od drobných oprav, jako je výměna zásuvky nebo
-                    montáž nového světla, až po kompletní elektroinstalace a
-                    výměnu elektroměrových rozvaděčů.
-                  </p>
-                </Reveal>
-                <Reveal delay={0.18}>
-                  <p>
-                    V oblasti vysokého napětí nabízím kompletní služby od
-                    servisu, údržby a kontrol po dodávku VN a NN rozvoden.
-                  </p>
-                </Reveal>
+          <div className="w-full px-5 py-16 sm:px-8 lg:py-24 lg:pl-14 lg:pr-[max(2rem,calc((100vw-78rem)/2))] xl:pl-20">
+            <Reveal className="max-w-[46ch]">
+              <h2 className="max-w-[16ch] font-display text-[clamp(2rem,4.4vw,3.4rem)] font-bold leading-[1.02] tracking-tightest text-balance">
+                Pavel Šlais, elektrikář a revizní technik
+              </h2>
+              <div className="mt-8 space-y-5 text-[16px] leading-relaxed text-ink-soft">
+                <p>
+                  Dělám elektroinstalace od přípojky ČEZ až po revizní zprávu.
+                  Byty, domy, obchody, kanceláře i průmyslové prostory, od
+                  výměny zásuvky po nový elektroměrový rozvaděč.
+                </p>
+                <p>
+                  Mám oprávnění k revizím v rozsahu E1A bez omezení napětí, takže
+                  revizi po sobě udělám sám. Starám se i o zařízení vysokého
+                  napětí, od servisu po dodávku rozvoden.
+                </p>
               </div>
-
-              <Reveal delay={0.24}>
-                <figure className="mt-10 border-l-2 border-signal pl-6">
-                  <blockquote className="font-display text-[24px] leading-snug tracking-tightest text-ink">
-                    Dělám vše od přípojek ČEZ až po finální dokončení hotové
-                    elektroinstalace.
-                  </blockquote>
-                  <figcaption className="mt-3 font-mono text-[12px] uppercase tracking-rail text-ink-muted">
-                    Pavel Šlais
-                  </figcaption>
-                </figure>
-              </Reveal>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>

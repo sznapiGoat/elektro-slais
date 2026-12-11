@@ -14,13 +14,7 @@ export function Revize() {
         <div className="lg:col-span-6">
           <SectionHead
             tone="dark"
-            title={
-              <>
-                Revizní zpráva
-                <br />
-                <span className="text-paper/55">bez omezení napětí</span>
-              </>
-            }
+            title="Revize bez omezení napětí"
             lead="Provádím revize vyhrazených elektrických zařízení v rozsahu E1A, tedy včetně trafostanic a VN přípojů."
           />
 
@@ -47,7 +41,7 @@ export function Revize() {
                   Domluvit revizi
                 </a>
               </Button>
-              <p className="font-mono text-[12px] text-paper/65">
+              <p className="text-[14px] text-paper/70">
                 Cena revize podle rozsahu, spotřebiče od 60 Kč za kus
               </p>
             </div>
@@ -65,14 +59,9 @@ export function Revize() {
             />
           </MaskReveal>
           <Reveal delay={0.1}>
-            <div className="flex items-baseline justify-between gap-6 border-b border-white/10 py-4">
-              <p className="font-mono text-[12px] uppercase tracking-rail text-paper/65">
-                Měření impedance smyčky
-              </p>
-              <p className="font-mono text-[12px] text-paper/80">
-                Elektroinstalace, hromosvody, spotřebiče
-              </p>
-            </div>
+            <p className="pt-4 text-[14px] text-paper/70">
+              Měření impedance smyčky při revizi zásuvkového okruhu
+            </p>
           </Reveal>
         </div>
       </div>

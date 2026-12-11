@@ -37,9 +37,9 @@ export function Hero() {
         </motion.div>
 
         {/* Clona drží text čitelný a nechává fotku dýchat vpravo. */}
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/80 to-ink/95 lg:hidden" />
-        <div className="absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/72 to-ink/15 lg:block" />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-transparent to-ink/40" />
+        <div className="absolute inset-0 bg-ink/70 lg:bg-transparent lg:bg-gradient-to-r lg:from-ink/90 lg:via-ink/65 lg:to-ink/20" />
+        {/* Horní pruh drží čitelnou navigaci nad světlou částí fotky. */}
+        <div className="absolute inset-x-0 top-0 hidden h-40 bg-gradient-to-b from-ink/60 to-transparent lg:block" />
 
         <div className="shell relative w-full pb-24 pt-[110px] lg:pb-32 lg:pt-[130px]">
           <div className="max-w-[46rem]">

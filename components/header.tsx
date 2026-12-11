@@ -110,7 +110,7 @@ export function Header() {
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="shell flex h-[74px] items-center justify-between">
-              <span className="font-mono text-[12px] uppercase tracking-rail text-paper/70">
+              <span className="text-[14px] text-paper/70">
                 Menu
               </span>
               <button

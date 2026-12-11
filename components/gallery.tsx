@@ -4,7 +4,7 @@ import * as React from 'react';
 import Image from 'next/image';
 import * as Dialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Maximize2, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHead } from '@/components/section';
 import { photoGroups, photos, type PhotoGroup } from '@/lib/site';
@@ -68,7 +68,7 @@ export function Gallery() {
       <div className="shell">
         <SectionHead
           title="Hotové zakázky"
-          lead="Rozvaděče, elektroměrové pilíře, přípojky i revize. Kliknutím se fotka otevře na celou obrazovku."
+          lead="Fotky z mých zakázek. Kliknutím se otevřou přes celou obrazovku."
         />
 
         <div className="mt-10 flex flex-wrap gap-2">
@@ -125,18 +125,10 @@ export function Gallery() {
               sizes="100vw"
               className="object-cover object-center brightness-95 transition-[filter] duration-200 ease-out group-hover:brightness-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0">
-              <div className="shell flex items-end justify-between gap-6 pb-8">
-                <p className="max-w-[20ch] font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-tightest text-paper">
-                  {feature.caption}
-                </p>
-                <span className="mb-2 hidden h-12 w-12 shrink-0 items-center justify-center border border-white/40 text-paper transition-colors duration-150 group-hover:border-signal group-hover:bg-signal sm:flex">
-                  <Maximize2 className="h-4 w-4" strokeWidth={1.75} />
-                </span>
-              </div>
-            </div>
           </button>
+          <p className="shell mt-3 text-[14px] text-ink-soft">
+            {feature.caption}
+          </p>
         </Reveal>
       )}
 
@@ -164,15 +156,6 @@ export function Gallery() {
                   sizes="(max-width: 640px) 50vw, 33vw"
                   className="h-auto w-full brightness-[0.97] transition-[filter] duration-200 ease-out group-hover:brightness-105"
                 />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent transition-opacity duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100" />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-3 transition-[opacity,transform] duration-200 ease-out sm:p-4 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
-                  <span className="font-mono text-[12px] leading-snug text-paper">
-                    {p.caption}
-                  </span>
-                  <span className="hidden h-8 w-8 shrink-0 items-center justify-center border border-white/40 text-paper sm:flex">
-                    <Plus className="h-4 w-4" strokeWidth={1.75} />
-                  </span>
-                </span>
               </button>
             </div>
           ))}
@@ -243,7 +226,7 @@ export function Gallery() {
             </div>
 
             <div className="flex items-center justify-between gap-4 border-t border-white/10 px-5 py-5 sm:px-8">
-              <p className="max-w-[60ch] font-mono text-[12px] leading-relaxed text-paper/70">
+              <p className="max-w-[60ch] text-[14px] leading-relaxed text-paper/75">
                 {current?.caption}
               </p>
               <div className="flex gap-2 sm:hidden">
