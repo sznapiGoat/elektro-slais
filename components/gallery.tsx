@@ -67,11 +67,7 @@ export function Gallery() {
     >
       <div className="shell">
         <SectionHead
-          title={
-            <>
-              Hotové <span className="text-steel">zakázky</span>
-            </>
-          }
+          title="Hotové zakázky"
           lead="Rozvaděče, elektroměrové pilíře, přípojky i revize. Kliknutím se fotka otevře na celou obrazovku."
         />
 
@@ -92,7 +88,7 @@ export function Gallery() {
                 }}
                 aria-pressed={active}
                 className={cn(
-                  'inline-flex items-center gap-2.5 border px-4 py-2.5 text-[13.5px] transition-colors duration-200',
+                  'inline-flex min-h-11 select-none items-center gap-2.5 border px-4 py-2.5 text-[14px] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97]',
                   active
                     ? 'border-ink bg-ink text-paper'
                     : 'border-line-strong text-ink-soft hover:border-ink hover:text-ink',
@@ -101,8 +97,8 @@ export function Gallery() {
                 {g.label}
                 <span
                   className={cn(
-                    'font-mono text-[11px]',
-                    active ? 'text-paper/50' : 'text-ink-muted',
+                    'font-mono text-[12px]',
+                    active ? 'text-paper/70' : 'text-ink-muted',
                   )}
                 >
                   {count}
@@ -127,7 +123,7 @@ export function Gallery() {
               alt={feature.alt}
               fill
               sizes="100vw"
-              className="object-cover object-center brightness-95 transition-[filter] duration-700 group-hover:brightness-105"
+              className="object-cover object-center brightness-95 transition-[filter] duration-200 ease-out group-hover:brightness-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/15 to-transparent" />
             <div className="absolute inset-x-0 bottom-0">
@@ -135,7 +131,7 @@ export function Gallery() {
                 <p className="max-w-[20ch] font-display text-[clamp(1.6rem,3.4vw,2.8rem)] font-bold leading-[1.05] tracking-tightest text-paper">
                   {feature.caption}
                 </p>
-                <span className="mb-2 hidden h-12 w-12 shrink-0 items-center justify-center border border-white/40 text-paper transition-colors duration-300 group-hover:border-signal group-hover:bg-signal sm:flex">
+                <span className="mb-2 hidden h-12 w-12 shrink-0 items-center justify-center border border-white/40 text-paper transition-colors duration-150 group-hover:border-signal group-hover:bg-signal sm:flex">
                   <Maximize2 className="h-4 w-4" strokeWidth={1.75} />
                 </span>
               </div>
@@ -149,15 +145,11 @@ export function Gallery() {
           key={filter}
           initial={reduce ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.35, ease: EASE }}
+          transition={{ duration: 0.2, ease: EASE }}
           className="columns-2 gap-4 lg:columns-3 [&>*]:mb-4"
         >
-          {mosaic.map((p, n) => (
-            <Reveal
-              key={p.src}
-              delay={(n % 3) * 0.05}
-              className="break-inside-avoid"
-            >
+          {mosaic.map((p) => (
+            <div key={p.src} className="break-inside-avoid">
               <button
                 type="button"
                 onClick={() => openPhoto(p.src)}
@@ -170,20 +162,19 @@ export function Gallery() {
                   width={p.w}
                   height={p.h}
                   sizes="(max-width: 640px) 50vw, 33vw"
-                  className="h-auto w-full brightness-[0.97] transition-[filter] duration-500 group-hover:brightness-105"
+                  className="h-auto w-full brightness-[0.97] transition-[filter] duration-200 ease-out group-hover:brightness-105"
                 />
-                <span className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-signal transition-transform duration-500 ease-out group-hover:scale-x-100" />
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-2 items-end justify-between gap-4 p-4 opacity-0 transition-[opacity,transform] duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-                  <span className="font-mono text-[11.5px] leading-snug text-paper">
+                <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent transition-opacity duration-200 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-3 transition-[opacity,transform] duration-200 ease-out sm:p-4 [@media(hover:hover)]:translate-y-1 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+                  <span className="font-mono text-[12px] leading-snug text-paper">
                     {p.caption}
                   </span>
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/40 text-paper">
+                  <span className="hidden h-8 w-8 shrink-0 items-center justify-center border border-white/40 text-paper sm:flex">
                     <Plus className="h-4 w-4" strokeWidth={1.75} />
                   </span>
                 </span>
               </button>
-            </Reveal>
+            </div>
           ))}
         </motion.div>
       </div>
@@ -191,7 +182,7 @@ export function Gallery() {
       <Dialog.Root open={open} onOpenChange={(o) => !o && setIndex(null)}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[60] bg-ink/95 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=open]:fade-in data-[state=closed]:fade-out" />
-          <Dialog.Content className="fixed inset-0 z-[70] flex flex-col outline-none">
+          <Dialog.Content className="tone-dark fixed inset-0 z-[70] flex flex-col outline-none">
             <Dialog.Title className="sr-only">Fotogalerie</Dialog.Title>
             <Dialog.Description className="sr-only">
               {current?.alt ?? ''}
@@ -200,11 +191,11 @@ export function Gallery() {
             <div className="flex items-center justify-between px-5 py-5 sm:px-8">
               <span className="font-mono text-[12px] tracking-tight text-paper/60">
                 {index === null ? '' : String(index + 1).padStart(2, '0')}
-                <span className="text-paper/30"> / {visible.length}</span>
+                <span className="text-paper/50"> / {visible.length}</span>
               </span>
               <Dialog.Close
                 aria-label="Zavřít"
-                className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-paper transition-colors hover:bg-white/10"
+                className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-paper transition-colors duration-150 hover:bg-white/10"
               >
                 <X className="h-5 w-5" strokeWidth={1.75} />
               </Dialog.Close>
@@ -237,7 +228,7 @@ export function Gallery() {
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Předchozí fotka"
-                className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 text-paper transition-colors hover:bg-white/10 sm:flex"
+                className="absolute left-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 text-paper transition-colors duration-150 hover:bg-white/10 sm:flex"
               >
                 <ArrowLeft className="h-5 w-5" strokeWidth={1.75} />
               </button>
@@ -245,7 +236,7 @@ export function Gallery() {
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Další fotka"
-                className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 text-paper transition-colors hover:bg-white/10 sm:flex"
+                className="absolute right-2 top-1/2 hidden h-12 w-12 -translate-y-1/2 items-center justify-center border border-white/20 text-paper transition-colors duration-150 hover:bg-white/10 sm:flex"
               >
                 <ArrowRight className="h-5 w-5" strokeWidth={1.75} />
               </button>
@@ -260,7 +251,7 @@ export function Gallery() {
                   type="button"
                   onClick={() => go(-1)}
                   aria-label="Předchozí fotka"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-paper"
+                  className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-paper transition-transform duration-150 active:scale-[0.95]"
                 >
                   <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
                 </button>
@@ -268,7 +259,7 @@ export function Gallery() {
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Další fotka"
-                  className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-paper"
+                  className="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-paper transition-transform duration-150 active:scale-[0.95]"
                 >
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
                 </button>

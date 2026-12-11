@@ -10,7 +10,7 @@ const sluzby = ['Revize', 'Elektroinstalace', 'Oprava', 'Údržba', 'Jiné'];
 const zajem = ['Konzultaci', 'Cenovou nabídku'];
 
 const fieldClass =
-  'h-12 w-full border border-line-strong bg-transparent px-4 text-[15px] text-ink outline-none transition-colors placeholder:text-ink-muted/70 focus:border-ink';
+  'h-12 w-full rounded-[2px] border border-line-strong bg-transparent px-4 text-[16px] text-ink transition-colors duration-150 placeholder:text-ink-muted focus:border-ink';
 
 export function ContactForm() {
   const [sluzba, setSluzba] = React.useState(sluzby[0]);
@@ -79,7 +79,7 @@ export function ContactForm() {
               onClick={() => setSluzba(s)}
               aria-pressed={sluzba === s}
               className={cn(
-                'border px-4 py-2.5 text-[13.5px] transition-colors duration-200',
+                'min-h-11 select-none border px-4 py-2.5 text-[14px] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97]',
                 sluzba === s
                   ? 'border-ink bg-ink text-paper'
                   : 'border-line-strong text-ink-soft hover:border-ink hover:text-ink',
@@ -101,7 +101,7 @@ export function ContactForm() {
               onClick={() => setInterest(s)}
               aria-pressed={interest === s}
               className={cn(
-                'border px-4 py-2.5 text-[13.5px] transition-colors duration-200',
+                'min-h-11 select-none border px-4 py-2.5 text-[14px] transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97]',
                 interest === s
                   ? 'border-ink bg-ink text-paper'
                   : 'border-line-strong text-ink-soft hover:border-ink hover:text-ink',
@@ -129,10 +129,18 @@ export function ContactForm() {
       <div className="flex flex-wrap items-center gap-4">
         <Button type="submit" size="lg">
           Objednat
-          <Send className="h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
+          <Send className="h-4 w-4 transition-transform duration-150 ease-out group-hover/btn:translate-x-0.5" />
         </Button>
-        <p className="font-mono text-[11.5px] leading-relaxed text-ink-muted">
-          Formulář otevře váš e-mailový klient s vyplněnou zprávou.
+        <p className="max-w-[44ch] font-mono text-[12px] leading-relaxed text-ink-muted">
+          Otevře se váš e-mail s vyplněnou zprávou. Když se nic nestane,
+          napište přímo na{' '}
+          <a
+            href={`mailto:${site.email}`}
+            className="break-all text-ink underline decoration-signal underline-offset-2"
+          >
+            {site.email}
+          </a>
+          .
         </p>
       </div>
     </form>

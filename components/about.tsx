@@ -16,7 +16,7 @@ export function About() {
             className="object-cover object-center"
           />
           <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-4 bg-gradient-to-t from-ink/80 to-transparent p-5 pt-16">
-            <p className="font-mono text-[11px] uppercase tracking-rail text-paper/75">
+            <p className="font-mono text-[12px] uppercase tracking-rail text-paper/80">
               Hlavní jistič na přípojnicovém systému
             </p>
           </div>
@@ -26,15 +26,10 @@ export function About() {
           <div className="w-full px-5 py-20 sm:px-8 lg:py-28 lg:pl-14 xl:pl-20 lg:pr-[max(2rem,calc((100vw-78rem)/2))]">
             <div className="max-w-[52ch]">
               <SectionHead
-                title={
-                  <>
-                    Elektrikář, který si po sobě
-                    <span className="text-steel"> udělá i revizi</span>
-                  </>
-                }
+                title="Elektrikář, který si po sobě udělá i revizi"
               />
 
-              <div className="mt-8 space-y-5 text-[16.5px] leading-relaxed text-ink-soft text-pretty">
+              <div className="mt-8 space-y-5 text-[16px] leading-relaxed text-ink-soft text-pretty">
                 <Reveal delay={0.06}>
                   <p>
                     Zabývám se montážemi, opravami a údržbou veškerých
@@ -62,11 +57,11 @@ export function About() {
 
               <Reveal delay={0.24}>
                 <figure className="mt-10 border-l-2 border-signal pl-6">
-                  <blockquote className="font-display text-[23px] leading-snug tracking-tightest text-ink">
+                  <blockquote className="font-display text-[24px] leading-snug tracking-tightest text-ink">
                     Dělám vše od přípojek ČEZ až po finální dokončení hotové
                     elektroinstalace.
                   </blockquote>
-                  <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-rail text-ink-muted">
+                  <figcaption className="mt-3 font-mono text-[12px] uppercase tracking-rail text-ink-muted">
                     Pavel Šlais
                   </figcaption>
                 </figure>

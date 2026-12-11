@@ -21,8 +21,14 @@ export function Header() {
 
   React.useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
   }, [open]);
 
@@ -53,14 +59,14 @@ export function Header() {
               key={item.href}
               href={item.href}
               className={cn(
-                'group relative py-2 text-[13.5px] transition-colors duration-300',
+                'group relative py-2 text-[14px] transition-colors duration-150',
                 scrolled
                   ? 'text-ink-soft hover:text-ink'
                   : 'text-paper/75 hover:text-paper',
               )}
             >
               {item.label}
-              <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-300 ease-out group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-200 ease-out group-hover:scale-x-100" />
             </a>
           ))}
         </nav>
@@ -69,7 +75,7 @@ export function Header() {
           <a
             href={`tel:${site.phoneHref}`}
             className={cn(
-              'hidden items-center gap-2.5 border px-4 py-2.5 font-mono text-[13px] tracking-tight transition-colors duration-300 sm:inline-flex',
+              'hidden select-none items-center gap-2.5 border px-4 py-2.5 font-mono text-[14px] tracking-tight transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97] sm:inline-flex',
               scrolled
                 ? 'border-line-strong text-ink hover:border-ink hover:bg-ink hover:text-paper'
                 : 'border-white/35 text-paper hover:bg-paper hover:text-ink',
@@ -83,7 +89,7 @@ export function Header() {
             onClick={() => setOpen(true)}
             aria-label="Otevřít menu"
             className={cn(
-              'inline-flex h-11 w-11 items-center justify-center border transition-colors duration-300 lg:hidden',
+              'inline-flex h-11 w-11 items-center justify-center border transition-[border-color,color,transform] duration-150 ease-out active:scale-[0.95] lg:hidden',
               scrolled
                 ? 'border-line-strong text-ink hover:border-ink'
                 : 'border-white/35 text-paper',
@@ -97,14 +103,14 @@ export function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-50 bg-ink text-paper lg:hidden"
+            className="tone-dark fixed inset-0 z-50 bg-ink text-paper lg:hidden"
             initial={reduce ? { opacity: 1 } : { opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduce ? { opacity: 1 } : { opacity: 0, y: -12 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="shell flex h-[74px] items-center justify-between">
-              <span className="font-mono text-[11px] uppercase tracking-rail text-paper/60">
+              <span className="font-mono text-[12px] uppercase tracking-rail text-paper/70">
                 Menu
               </span>
               <button
@@ -125,8 +131,8 @@ export function Header() {
                   initial={reduce ? false : { opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.4,
-                    delay: reduce ? 0 : 0.04 * i,
+                    duration: 0.3,
+                    delay: reduce ? 0 : Math.min(i, 4) * 0.03,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="border-b border-white/10 py-5 font-display text-3xl tracking-tightest"
@@ -138,7 +144,7 @@ export function Header() {
             <div className="shell mt-10">
               <a
                 href={`tel:${site.phoneHref}`}
-                className="flex items-center justify-center gap-3 bg-signal py-5 font-display text-2xl tracking-tightest text-white"
+                className="flex select-none items-center justify-center gap-3 bg-signal py-5 font-display text-2xl tracking-tightest text-white transition-[background-color,transform] duration-150 ease-out active:scale-[0.98] active:bg-signal-deep"
               >
                 <Phone className="h-5 w-5" strokeWidth={2} />
                 {site.phone}

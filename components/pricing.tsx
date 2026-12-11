@@ -7,19 +7,15 @@ export function Pricing() {
     <section id="cenik" className="scroll-mt-20 py-20 lg:py-28">
       <div className="shell">
         <SectionHead
-          title={
-            <>
-              Ceny, které <span className="text-steel">znáte předem</span>
-            </>
-          }
-          lead="Hodinová sazba u oprav, u větších zakázek cena podle rozsahu. Nic se nedopočítává až na faktuře."
+          title="Co kolik stojí"
+          lead="U oprav platí hodinová sazba plus materiál, revize spotřebičů se počítají za kus. Elektroinstalace a rozvaděče naceňuji podle rozsahu, po domluvě."
         />
 
         <div className="mt-14 grid grid-cols-1 gap-px bg-line-strong lg:grid-cols-3">
           {priceGroups.map((g, i) => (
             <Reveal key={g.title} delay={i * 0.08}>
               <div className="flex h-full flex-col bg-paper p-7 lg:p-9">
-                <h3 className="font-mono text-[11px] uppercase tracking-rail text-ink-muted">
+                <h3 className="font-mono text-[12px] uppercase tracking-rail text-ink-muted">
                   {g.title}
                 </h3>
 
@@ -39,17 +35,17 @@ export function Pricing() {
                       key={row.label}
                       className="flex items-baseline justify-between gap-4 py-2"
                     >
-                      <dt className="text-[14.5px] leading-snug text-ink-soft">
+                      <dt className="text-[14px] leading-snug text-ink-soft">
                         {row.label}
                       </dt>
-                      <dd className="shrink-0 font-mono text-[13.5px] text-ink">
+                      <dd className="shrink-0 font-mono text-[14px] text-ink">
                         {row.value}
                       </dd>
                     </div>
                   ))}
                 </dl>
 
-                <p className="mt-6 text-[13.5px] leading-relaxed text-ink-muted">
+                <p className="mt-6 text-[14px] leading-relaxed text-ink-muted">
                   {g.note}
                 </p>
               </div>
@@ -58,7 +54,7 @@ export function Pricing() {
         </div>
 
         <Reveal delay={0.08}>
-          <p className="mt-8 max-w-[62ch] text-[15px] leading-relaxed text-ink-soft">
+          <p className="mt-8 max-w-[62ch] text-[16px] leading-relaxed text-ink-soft">
             Pro ostatní práce mě neváhejte kontaktovat a cenu si domluvíme podle
             velikosti a rozsahu zakázky, na čísle{' '}
             <a

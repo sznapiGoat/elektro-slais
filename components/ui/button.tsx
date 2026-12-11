@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cn } from '@/lib/utils';
 
-type Variant = 'primary' | 'signal' | 'outline' | 'ghost';
+type Variant = 'primary' | 'signal' | 'outline' | 'outline-dark' | 'ghost';
 type Size = 'sm' | 'md' | 'lg';
 
 const variants: Record<Variant, string> = {
@@ -11,13 +11,15 @@ const variants: Record<Variant, string> = {
   signal: 'bg-signal text-white hover:bg-signal-deep',
   outline:
     'border border-line-strong bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-paper',
+  'outline-dark':
+    'border border-white/35 bg-transparent text-paper hover:border-paper hover:bg-white/10',
   ghost: 'text-ink hover:bg-ink/[0.06]',
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'h-9 px-4 text-[13px]',
+  sm: 'h-9 px-4 text-[14px]',
   md: 'h-11 px-5 text-[14px]',
-  lg: 'h-14 px-7 text-[15px]',
+  lg: 'h-14 px-7 text-[16px]',
 };
 
 export interface ButtonProps
@@ -35,7 +37,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         ref={ref}
         className={cn(
           'group/btn relative inline-flex items-center justify-center gap-2.5 rounded-none font-medium tracking-[-0.01em]',
-          'transition-[background-color,border-color,color,transform] duration-200 ease-out active:translate-y-px',
+          'select-none transition-[background-color,border-color,color,transform] duration-150 ease-out active:scale-[0.97]',
           'disabled:pointer-events-none disabled:opacity-50',
           variants[variant],
           sizes[size],

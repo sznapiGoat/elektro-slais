@@ -41,7 +41,7 @@ export function SectionHead({
             />
             <span
               className={cn(
-                'font-mono text-[11px] uppercase tracking-rail',
+                'font-mono text-[12px] uppercase tracking-rail',
                 tone === 'dark' ? 'text-paper/55' : 'text-ink-muted',
               )}
             >

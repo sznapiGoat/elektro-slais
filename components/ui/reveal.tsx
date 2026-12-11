@@ -6,6 +6,19 @@ import { cn } from '@/lib/utils';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+/** Na mobilu jsou animace o 30 % kratší (design/motion.md). */
+function useDurationScale() {
+  const [scale, setScale] = React.useState(1);
+  React.useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setScale(mq.matches ? 0.7 : 1);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+  return scale;
+}
+
 const tags = {
   div: motion.div,
   section: motion.section,
@@ -31,6 +44,7 @@ export function Reveal({
   as = 'div',
 }: RevealProps) {
   const reduce = useReducedMotion();
+  const k = useDurationScale();
   const Comp = tags[as];
 
   return (
@@ -39,7 +53,7 @@ export function Reveal({
       initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-12% 0px -8% 0px' }}
-      transition={{ duration: 0.65, ease: EASE, delay }}
+      transition={{ duration: 0.65 * k, ease: EASE, delay: delay * k }}
     >
       {children}
     </Comp>
@@ -57,6 +71,7 @@ export function MaskReveal({
   delay?: number;
 }) {
   const reduce = useReducedMotion();
+  const k = useDurationScale();
 
   return (
     <motion.div
@@ -68,7 +83,7 @@ export function MaskReveal({
       }
       whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       viewport={{ once: true, margin: '-10% 0px' }}
-      transition={{ duration: 0.95, ease: EASE, delay }}
+      transition={{ duration: 0.65 * k, ease: EASE, delay: delay * k }}
     >
       {children}
     </motion.div>
@@ -79,7 +94,7 @@ export function MaskReveal({
 export function RevealGroup({
   children,
   className,
-  step = 0.07,
+  step = 0.08,
 }: {
   children: React.ReactNode;
   className?: string;
@@ -104,7 +119,7 @@ export function RevealGroup({
 }
 
 export const revealItem = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 18 },
   shown: {
     opacity: 1,
     y: 0,

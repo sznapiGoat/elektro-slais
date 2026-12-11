@@ -26,12 +26,13 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Elektroinstalace Pavel Šlais, elektrikář a revizní technik',
+    default: 'Elektrikář a revize Dešenice | Elektroinstalace Pavel Šlais',
     template: '%s | Elektroinstalace Pavel Šlais',
   },
   description:
-    'Kompletní elektroinstalace bytů, domů a průmyslových prostor, opravy, elektroměrové rozvaděče a revize vyhrazených elektrických zařízení v rozsahu E1A bez omezení napětí.',
+    'Elektrikář a revizní technik v Dešenicích a okolí. Kompletní elektroinstalace bytů, domů a průmyslových prostor, opravy, elektroměrové rozvaděče a revize vyhrazených elektrických zařízení v rozsahu E1A bez omezení napětí.',
   keywords: [
+    'elektrikář Dešenice',
     'elektroinstalace',
     'elektrikář',
     'revize elektro',
@@ -53,6 +54,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#10141A',
+  viewportFit: 'cover',
 };
 
 const jsonLd = {
@@ -62,7 +64,7 @@ const jsonLd = {
   telephone: '+420 605 165 434',
   email: site.email,
   url: site.url,
-  areaServed: 'Česká republika',
+  areaServed: 'Dešenice a okolí',
   description:
     'Elektroinstalace bytů, domů a průmyslových prostor, opravy do 1000 V, elektroměrové rozvaděče a revize vyhrazených elektrických zařízení v rozsahu E1A.',
 };

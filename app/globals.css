@@ -5,6 +5,12 @@
 @layer base {
   :root {
     color-scheme: light;
+    --focus: #2e4f6e;
+  }
+
+  /* Tmavé plochy: focus ring musí být světlý, jinak na ink zmizí. */
+  .tone-dark {
+    --focus: #f4f4f1;
   }
 
   html {
@@ -23,12 +29,16 @@
     font-feature-settings: 'ss01' 1, 'cv05' 1;
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
   ::selection {
     @apply bg-signal text-white;
   }
 
   :focus-visible {
-    outline: 2px solid #2e4f6e;
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -41,19 +51,9 @@
 
   /* Micro label used across the site: the register of a wiring diagram legend. */
   .rail-label {
-    @apply font-mono text-[11px] uppercase tracking-rail text-ink-muted;
+    @apply font-mono text-[12px] uppercase tracking-rail text-ink-muted;
   }
 
-  /* Hairline grid that reads as plaster + conduit runs behind the hero. */
-  .conduit-grid {
-    background-image: linear-gradient(
-        to right,
-        rgba(16, 20, 26, 0.055) 1px,
-        transparent 1px
-      ),
-      linear-gradient(to bottom, rgba(16, 20, 26, 0.045) 1px, transparent 1px);
-    background-size: 96px 96px;
-  }
 
   /* The PE conductor: the only place green-yellow appears. */
   .pe-rule {
@@ -64,14 +64,6 @@
     );
   }
 
-  .din-ticks {
-    background-image: linear-gradient(
-      to right,
-      rgba(16, 20, 26, 0.28) 1px,
-      transparent 1px
-    );
-    background-size: 12px 100%;
-  }
 }
 
 @layer utilities {
@@ -83,20 +75,4 @@
     text-wrap: pretty;
   }
 
-  .edge-fade {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 8%,
-      #000 92%,
-      transparent
-    );
-  }
 }

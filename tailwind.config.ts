@@ -2,6 +2,7 @@ import type { Config } from 'tailwindcss';
 
 const config: Config = {
   content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}', './lib/**/*.{ts,tsx}'],
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {
@@ -13,7 +14,7 @@ const config: Config = {
         ink: {
           DEFAULT: '#10141A',
           soft: '#2A3138',
-          muted: '#6B7480',
+          muted: '#5C6570',
         },
         steel: {
           DEFAULT: '#2E4F6E',
@@ -39,15 +40,6 @@ const config: Config = {
       },
       maxWidth: {
         shell: '78rem',
-      },
-      keyframes: {
-        'rail-scan': {
-          '0%': { transform: 'translateX(-100%)' },
-          '100%': { transform: 'translateX(100%)' },
-        },
-      },
-      animation: {
-        'rail-scan': 'rail-scan 2.4s ease-in-out infinite',
       },
     },
   },

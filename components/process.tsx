@@ -2,27 +2,16 @@
 
 import * as React from 'react';
 import Image from 'next/image';
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Reveal } from '@/components/ui/reveal';
 import { SectionHead } from '@/components/section';
 import { steps } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 export function Process() {
-  const ref = React.useRef<HTMLDivElement>(null);
   const itemRefs = React.useRef<Array<HTMLLIElement | null>>([]);
   const [active, setActive] = React.useState(0);
   const reduce = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 70%', 'end 90%'],
-  });
-  const scaleY = useSpring(scrollYProgress, {
-    stiffness: 90,
-    damping: 26,
-    restDelta: 0.001,
-  });
 
   /** Fotka ve sticky sloupci se přepíná podle toho, který krok je uprostřed obrazovky. */
   React.useEffect(() => {
@@ -44,11 +33,7 @@ export function Process() {
     <section id="prace" className="scroll-mt-20 py-20 lg:py-28">
       <div className="shell">
         <SectionHead
-          title={
-            <>
-              Celá zakázka <span className="text-steel">v jedněch rukou</span>
-            </>
-          }
+          title="Celá zakázka v jedněch rukou"
           lead="Hrubá elektroinstalace, tahání kabelů, drážkování, uzemnění, vystrojení a usazení rozvaděče, elektroměrové rozvaděče a mnoho dalšího."
         />
 
@@ -64,7 +49,7 @@ export function Process() {
                     initial={false}
                     animate={{ opacity: active === i ? 1 : 0 }}
                     transition={{
-                      duration: reduce ? 0.01 : 0.55,
+                      duration: reduce ? 0 : 0.4,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
@@ -77,28 +62,23 @@ export function Process() {
                     />
                   </motion.div>
                 ))}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink/85 to-transparent" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent" />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
-                  <p className="font-mono text-[11.5px] uppercase tracking-rail text-paper/80">
+                  <p className="font-mono text-[12px] uppercase tracking-rail text-paper/80">
                     {steps[active].label}
                   </p>
-                  <p className="font-mono text-[12px] text-paper/60">
+                  <p className="font-mono text-[12px] text-paper">
                     {String(active + 1).padStart(2, '0')}
-                    <span className="text-paper/35"> / {steps.length}</span>
+                    <span className="text-paper/85"> / {steps.length}</span>
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div ref={ref} className="relative lg:col-span-6">
+          <div className="relative lg:col-span-6">
             <div
               className="absolute bottom-0 left-[6px] top-2 hidden w-px bg-line lg:block"
-              aria-hidden="true"
-            />
-            <motion.div
-              style={{ scaleY }}
-              className="absolute bottom-0 left-[6px] top-2 hidden w-px origin-top bg-signal lg:block"
               aria-hidden="true"
             />
 
@@ -125,16 +105,15 @@ export function Process() {
                   <Reveal delay={0.04}>
                     <span
                       className={cn(
-                        'absolute left-0 top-[7px] hidden h-[13px] w-[13px] border bg-paper transition-colors duration-300 lg:block',
+                        'absolute left-0 top-[9px] hidden h-[13px] w-[13px] border bg-paper transition-colors duration-150 lg:block',
                         active === i ? 'border-signal bg-signal' : 'border-ink',
                       )}
                       aria-hidden="true"
                     />
-                    <p className="rail-label">{s.label}</p>
-                    <h3 className="mt-2 font-display text-[26px] font-bold leading-tight tracking-tightest lg:text-[30px]">
+                    <h3 className="font-display text-[24px] font-bold leading-tight tracking-tightest lg:text-[32px]">
                       {s.title}
                     </h3>
-                    <p className="mt-3 max-w-[46ch] text-[15.5px] leading-relaxed text-ink-soft text-pretty">
+                    <p className="mt-3 max-w-[46ch] text-[16px] leading-relaxed text-ink-soft text-pretty">
                       {s.body}
                     </p>
                   </Reveal>

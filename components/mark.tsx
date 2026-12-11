@@ -51,8 +51,8 @@ export function Wordmark({
         </span>
         <span
           className={cn(
-            'mt-1 font-mono text-[9.5px] uppercase tracking-rail',
-            tone === 'paper' ? 'text-paper/55' : 'text-ink-muted',
+            'mt-1 font-mono text-[11px] uppercase tracking-[0.14em]',
+            tone === 'paper' ? 'text-paper/75' : 'text-ink-muted',
           )}
         >
           Elektroinstalace

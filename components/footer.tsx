@@ -3,11 +3,11 @@ import { nav, site } from '@/lib/site';
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-paper">
+    <footer className="border-t border-line bg-paper pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
       <div className="shell grid grid-cols-1 gap-10 py-14 md:grid-cols-12">
         <div className="md:col-span-5">
           <Wordmark />
-          <p className="mt-6 max-w-[38ch] text-[14.5px] leading-relaxed text-ink-soft">
+          <p className="mt-6 max-w-[38ch] text-[14px] leading-relaxed text-ink-soft">
             Elektroinstalace, opravy, elektroměrové rozvaděče a revize
             vyhrazených elektrických zařízení v rozsahu E1A.
           </p>
@@ -20,7 +20,7 @@ export function Footer() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-[14.5px] text-ink-soft transition-colors hover:text-ink"
+                  className="text-[14px] text-ink-soft transition-colors duration-150 hover:text-ink"
                 >
                   {item.label}
                 </a>
@@ -35,7 +35,7 @@ export function Footer() {
             <li>
               <a
                 href={`tel:${site.phoneHref}`}
-                className="font-mono text-[14px] text-ink transition-colors hover:text-signal"
+                className="font-mono text-[14px] text-ink transition-colors duration-150 hover:text-signal"
               >
                 {site.phone}
               </a>
@@ -43,7 +43,7 @@ export function Footer() {
             <li>
               <a
                 href={`mailto:${site.email}`}
-                className="break-all font-mono text-[13px] text-ink-soft transition-colors hover:text-signal"
+                className="break-all font-mono text-[13px] text-ink-soft transition-colors duration-150 hover:text-signal"
               >
                 {site.email}
               </a>
@@ -54,10 +54,10 @@ export function Footer() {
 
       <div className="border-t border-line">
         <div className="shell flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-[11.5px] text-ink-muted">
+          <p className="font-mono text-[12px] text-ink-muted">
             © {new Date().getFullYear()} {site.name}
           </p>
-          <p className="font-mono text-[11.5px] text-ink-muted">
+          <p className="font-mono text-[12px] text-ink-muted">
             Revize E1A, bez omezení napětí
           </p>
         </div>

@@ -9,6 +9,7 @@ import { Gallery } from '@/components/gallery';
 import { Pricing } from '@/components/pricing';
 import { Contact } from '@/components/contact';
 import { Footer } from '@/components/footer';
+import { CallBar } from '@/components/call-bar';
 
 export default function Page() {
   return (
@@ -19,13 +20,14 @@ export default function Page() {
         <About />
         <BeforeAfter />
         <Services />
+        <Pricing />
         <Revize />
         <Process />
         <Gallery />
-        <Pricing />
         <Contact />
       </main>
       <Footer />
+      <CallBar />
     </>
   );
 }

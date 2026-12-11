@@ -344,9 +344,9 @@ export const priceGroups: PriceGroup[] = [
 export const nav = [
   { href: '#o-mne', label: 'O mně' },
   { href: '#sluzby', label: 'Služby' },
+  { href: '#cenik', label: 'Ceník' },
   { href: '#revize', label: 'Revize' },
   { href: '#prace', label: 'Naše práce' },
   { href: '#galerie', label: 'Fotogalerie' },
-  { href: '#cenik', label: 'Ceník' },
   { href: '#kontakt', label: 'Kontakt' },
 ];
