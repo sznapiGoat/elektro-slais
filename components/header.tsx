@@ -44,7 +44,7 @@ export function Header() {
       <div className="shell flex h-[74px] items-center justify-between gap-6">
         <a
           href="#"
-          aria-label={site.name}
+          aria-label="Pavel Šlais Elektroinstalace"
           className={cn(
             'transition-colors duration-300',
             scrolled ? 'text-ink' : 'text-paper',
