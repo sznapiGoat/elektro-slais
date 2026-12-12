@@ -15,12 +15,12 @@ export function Footer() {
 
         <nav className="md:col-span-4" aria-label="Patička">
           <p className="rail-label">Obsah</p>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5">
+          <ul className="mt-2 grid grid-cols-2 gap-x-6">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-[14px] text-ink-soft transition-colors duration-150 hover:text-ink"
+                  className="flex min-h-11 items-center text-[14px] text-ink-soft transition-colors duration-150 hover:text-ink"
                 >
                   {item.label}
                 </a>
@@ -31,11 +31,11 @@ export function Footer() {
 
         <div className="md:col-span-3">
           <p className="rail-label">Spojení</p>
-          <ul className="mt-4 space-y-2.5">
+          <ul className="mt-2">
             <li>
               <a
                 href={`tel:${site.phoneHref}`}
-                className="font-mono text-[14px] text-ink transition-colors duration-150 hover:text-signal"
+                className="inline-flex min-h-11 items-center font-mono text-[14px] text-ink transition-colors duration-150 hover:text-signal"
               >
                 {site.phone}
               </a>
@@ -43,7 +43,7 @@ export function Footer() {
             <li>
               <a
                 href={`mailto:${site.email}`}
-                className="break-all font-mono text-[13px] text-ink-soft transition-colors duration-150 hover:text-signal"
+                className="inline-flex min-h-11 items-center break-all font-mono text-[13px] text-ink-soft transition-colors duration-150 hover:text-signal"
               >
                 {site.email}
               </a>
